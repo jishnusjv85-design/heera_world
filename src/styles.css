@@ -423,3 +423,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--green-600)}
 @keyframes wa-pulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(1.75);opacity:0}100%{opacity:0}}
 @media (max-width:600px){.wa-float{width:52px;height:52px;right:16px;bottom:16px}.wa-float svg{width:27px;height:27px}}
 @media (prefers-reduced-motion:reduce){.wa-float-ring{display:none}}
+
+/* ---------- donation copy / save buttons ---------- */
+.pay-box{display:grid;gap:12px;margin:20px 0 8px}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px dashed var(--green-600);border-radius:10px;padding:12px 14px;background:#fff}
+.pay-row-text{display:flex;flex-direction:column;min-width:0}
+.pay-row-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--green-600)}
+.pay-row-value{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:700;color:var(--green-800);word-break:break-all;user-select:all;-webkit-user-select:all}
+.pay-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green-700);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+.pay-btn:hover{background:var(--green-600)}
+.pay-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pay-btn-lg{font-size:16px;padding:14px 22px;margin-top:8px;background:var(--gold);color:var(--green-900)}
+.pay-btn-lg:hover{background:var(--gold-soft)}
+.pay-hint{font-size:14px;line-height:1.6}
+.pay-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green-900);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.pay-toast.show{opacity:.95}
+.qr-viewer{position:fixed;inset:0;background:rgba(10,20,15,.7);display:flex;align-items:center;justify-content:center;z-index:70;padding:16px}
+.qr-viewer-box{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center;max-height:100%;overflow:auto}
+.qr-viewer-box p{margin:0 0 8px}
+.qr-viewer-box img{width:100%;height:auto;border-radius:8px;margin:6px 0 12px;-webkit-touch-callout:default}
+@media (max-width:480px){.pay-row .pay-btn{width:100%}}
