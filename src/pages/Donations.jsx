@@ -123,7 +123,7 @@ export default function Donations() {
         </div>
       </section>
 
-      <section className="section-pad" aria-labelledby="building-hope-title">
+      <section className="section-pad no-reveal" aria-labelledby="building-hope-title">
         <div className="container">
           <div className="bank-card">
             <div className="eyebrow"><span className="eyebrow-line" /> Building Hope</div>
@@ -152,7 +152,7 @@ export default function Donations() {
         </div>
       </section>
 
-      <section className="section-pad">
+      <section className="section-pad no-reveal">
         <div className="container bank-grid">
           <div className="bank-card">
             <div className="eyebrow"><span className="eyebrow-line" /> Our Bank Details</div>
@@ -171,7 +171,7 @@ export default function Donations() {
         </div>
       </section>
 
-      <section className="section-pad work">
+      <section className="section-pad work no-reveal">
         <div className="container company-grid">
           <div className="company-intro">
             <div className="eyebrow"><span className="eyebrow-line" /> Company Information</div>

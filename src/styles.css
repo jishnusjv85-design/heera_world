@@ -443,3 +443,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--green-600)}
 .qr-viewer-box p{margin:0 0 8px}
 .qr-viewer-box img{width:100%;height:auto;border-radius:8px;margin:6px 0 12px;-webkit-touch-callout:default}
 @media (max-width:480px){.pay-row .pay-btn{width:100%}}
+
+/* Donations page: keep every section readable and visible without scroll animations */
+.no-reveal,.no-reveal *{animation:none!important;opacity:1}
+.bank-card h2{color:#fff;font-size:clamp(28px,3.4vw,42px);margin:6px 0 14px}
+.bank-card p{color:rgba(255,255,255,.88)}
+.bank-card p strong{color:#fff}
+.bank-card .pay-hint{color:rgba(255,255,255,.78)}
