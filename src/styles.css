@@ -514,3 +514,5 @@ input:focus,textarea:focus{outline:none;border-color:var(--green-600)}
   .page-hero.dn-hero p{display:none}
   .page-hero.dn-hero h1{font-size:28px}
 }
+.page-hero.dn-hero p strong{display:block;color:#fff;font-weight:700;font-size:15px}
+.page-hero.dn-hero p span{display:block;color:rgba(255,255,255,.82);font-size:14px}

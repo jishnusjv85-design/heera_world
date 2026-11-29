@@ -118,7 +118,7 @@ export default function Donations() {
       <section className="page-hero dn-hero">
         <div className="container dn-hero-inner">
           <h1>Donations</h1>
-          <p>Your contribution brings food to a mother's table, care to her life, and hope for her tomorrow.</p>
+          <p><strong>Support Our Cause</strong><span>Every contribution counts. Donate any amount to support our work. Thank you for giving.</span></p>
         </div>
       </section>
 
