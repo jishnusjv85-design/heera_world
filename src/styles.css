@@ -516,3 +516,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--green-600)}
 }
 .page-hero.dn-hero p strong{display:block;color:#fff;font-weight:700;font-size:15px}
 .page-hero.dn-hero p span{display:block;color:rgba(255,255,255,.82);font-size:14px}
+/* Donations: tighten space under the green bar */
+.section-pad.dn-section{padding-top:40px}
+.dn-intro{align-items:start}
+@media(max-width:960px){.section-pad.dn-section{padding-top:28px}}
+.dn-intro{padding-bottom:32px;margin-bottom:32px}
+@media(max-width:960px){.dn-intro{padding-bottom:28px;margin-bottom:28px}}
