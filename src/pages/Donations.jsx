@@ -3,8 +3,6 @@ import { Building2, Copy, Check, Download, X } from 'lucide-react'
 import { DONATIONS } from '../data/site.js'
 
 const upiId = 'MAB.037349037000035@AXISBANK'
-const gpayNumber = '8921811355'
-const gpayDisplay = '+91 89218 11355'
 const qrImage = '/media/heera-upi-qr.png'
 const qrFileName = 'heera-world-foundation-upi-qr.png'
 const upiLink = 'upi://pay?pa=MAB.037349037000035@AXISBANK&pn=HEERA%20WORLD%20FOUNDATION'
@@ -136,10 +134,9 @@ export default function Donations() {
 
             <div className="pay-box">
               <CopyRow label="UPI ID" value={upiId} buttonLabel="Copy UPI ID" onCopied={onCopied} />
-              <CopyRow label="Google Pay number" value={gpayNumber} display={gpayDisplay} buttonLabel="Copy GPay number" onCopied={onCopied} />
             </div>
             <p className="pay-hint">
-              Copy the UPI ID or GPay number, open Google Pay, PhonePe, Paytm or any UPI app, paste it, check the name
+              Copy the UPI ID, open Google Pay, PhonePe, Paytm or any UPI app, paste it, check the name
               shows <strong>Heera World Foundation</strong>, enter any amount and pay.
             </p>
 
@@ -153,7 +150,7 @@ export default function Donations() {
       </section>
 
       <section className="section-pad no-reveal">
-        <div className="container bank-grid">
+        <div className="container">
           <div className="bank-card">
             <div className="eyebrow"><span className="eyebrow-line" /> Our Bank Details</div>
             <dl className="bank-list">
@@ -164,9 +161,6 @@ export default function Donations() {
                 </div>
               ))}
             </dl>
-          </div>
-          <div className="bank-visual">
-            <img src={DONATIONS.image} alt="Heera World Foundation donation" loading="lazy" />
           </div>
         </div>
       </section>

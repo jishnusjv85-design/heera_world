@@ -270,7 +270,6 @@ export const DONATIONS = {
     { label: 'IFSC Code', value: 'UTIB0003700' },
     { label: 'Branch', value: 'Chevayur' },
   ],
-  image: m('WhatsApp-Image-2026-08-29-at-2.13.59-PM.jpg'),
   companyIntro: 'HEERA WORLD FOUNDATION (CIN: U88100KL2023NPL081379) is a Private company incorporated on 11 May 2023. It is classified as Non-government company and is registered at Registrar of Companies, Ernakulam. Its authorized share capital is Rs. 1000000.00 and its paid up capital is Rs. 25000.00.',
   directors: 'Directors of HEERA WORLD FOUNDATION are MINIKUMARI BALAKRISHNAN NAIR SARASWATHYAMMA, SHARMIDAS THIRUMANGALATH, MOHAMED FASAL AMBALI, and PAVANAN SANKARANARAYANAN.',
   cinInfo: 'HEERA WORLD FOUNDATION’s Corporate Identification Number (CIN) is U88100KL2023NPL081379 and its registration number is 81379. Users may contact HEERA WORLD FOUNDATION on its Email address – . Registered address of HEERA WORLD FOUNDATION is NANDINI MILK BUILDING 1ST FLOOR OTHUKKUNGAL,MANOOR PONMALA POST MALAPPURAM DT,Tirur,Malappuram,Kerala,676528-India.',
