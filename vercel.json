@@ -11,7 +11,7 @@
       "destination": "/donate.html"
     },
     {
-      "source": "/((?!assets/|media/|donate\\.html).*)",
+      "source": "/((?!assets/|media/|icons/|favicon\\.ico|donate\\.html).*)",
       "destination": "/index.html"
     }
   ],
