@@ -522,3 +522,4 @@ input:focus,textarea:focus{outline:none;border-color:var(--green-600)}
 @media(max-width:960px){.section-pad.dn-section{padding-top:28px}}
 .dn-intro{padding-bottom:32px;margin-bottom:32px}
 @media(max-width:960px){.dn-intro{padding-bottom:28px;margin-bottom:28px}}
+.dn-lede{margin:16px 0 0;max-width:560px;font-size:16.5px;line-height:1.65}

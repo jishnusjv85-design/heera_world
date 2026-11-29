@@ -128,6 +128,7 @@ export default function Donations() {
             <div>
               <div className="eyebrow">Building Hope</div>
               <h2 id="building-hope-title">A Home for <em>Pathumma</em></h2>
+              <p className="dn-lede">Pathumma needs a safe, permanent home of her own. Your contribution helps Heera World Foundation build it for her.</p>
             </div>
             <div>
               <p>
