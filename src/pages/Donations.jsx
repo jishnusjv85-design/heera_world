@@ -115,9 +115,8 @@ export default function Donations() {
 
   return (
     <>
-      <section className="page-hero compact">
-        <div className="container">
-          <div className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> Support Our Work</div>
+      <section className="page-hero dn-hero">
+        <div className="container dn-hero-inner">
           <h1>Donations</h1>
           <p>Your contribution brings food to a mother's table, care to her life, and hope for her tomorrow.</p>
         </div>

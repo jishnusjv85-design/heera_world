@@ -505,3 +505,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--green-600)}
   .dn-bank-row dt{font-size:11px}
   .dn-card .pay-row-value{font-size:14px}
 }
+/* Donations hero: slim strip, same height as the nav bar */
+.page-hero.dn-hero{padding:0;height:84px;display:flex;align-items:center}
+.dn-hero-inner{display:flex;align-items:center;gap:28px}
+.page-hero.dn-hero h1{font-size:32px;margin:0;flex:none}
+.page-hero.dn-hero p{margin:0;font-size:15px;line-height:1.4;max-width:none;padding-left:28px;border-left:1px solid rgba(255,255,255,.25)}
+@media(max-width:760px){
+  .page-hero.dn-hero p{display:none}
+  .page-hero.dn-hero h1{font-size:28px}
+}
