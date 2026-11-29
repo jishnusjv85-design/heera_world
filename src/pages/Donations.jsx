@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Building2, Copy, Check, Download, X } from 'lucide-react'
+import { Building2, Copy, Check, Download, X, ShieldCheck, Landmark, QrCode, Receipt, MessageCircle } from 'lucide-react'
 import { DONATIONS } from '../data/site.js'
 
 const upiId = 'MAB.037349037000035@AXISBANK'
 const qrImage = '/media/heera-upi-qr.png'
 const qrFileName = 'heera-world-foundation-upi-qr.png'
-const upiLink = 'upi://pay?pa=MAB.037349037000035@AXISBANK&pn=HEERA%20WORLD%20FOUNDATION'
-  + '&mc=8398&mode=04&purpose=00&tn=Donation&cu=INR'
-const btn = { display: 'inline-block', background: '#166534', color: '#fff', padding: '14px 24px', borderRadius: '8px', fontWeight: 700, textDecoration: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', margin: '8px 8px 8px 0' }
+const receiptLink = 'https://wa.me/919961902533?text=' + encodeURIComponent('Hi Heera World Foundation, I have made a donation. My transaction ID (UTR) is: ')
 
 const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : ''
 const isIOS = /iPhone|iPad|iPod/i.test(ua)
@@ -39,7 +37,7 @@ async function copyText(text) {
   return legacyCopy(text)
 }
 
-function CopyRow({ label, value, display, buttonLabel, onCopied }) {
+function CopyRow({ label, value, display, buttonLabel, onCopied, compact }) {
   const [done, setDone] = useState(false)
   const handle = async () => {
     const ok = await copyText(value)
@@ -49,16 +47,20 @@ function CopyRow({ label, value, display, buttonLabel, onCopied }) {
       setTimeout(() => setDone(false), 2500)
     }
   }
+  const button = (
+    <button type="button" className={compact ? 'dn-copy' : 'pay-btn'} onClick={handle} aria-label={`${buttonLabel}: ${value}`} title={buttonLabel}>
+      {done ? <Check size={16} /> : <Copy size={16} />}
+      {!compact && (done ? 'Copied' : buttonLabel)}
+    </button>
+  )
+  if (compact) return button
   return (
     <div className="pay-row">
       <div className="pay-row-text">
         <span className="pay-row-label">{label}</span>
         <span className="pay-row-value">{display || value}</span>
       </div>
-      <button type="button" className="pay-btn" onClick={handle} aria-label={`${buttonLabel}: ${value}`}>
-        {done ? <Check size={16} /> : <Copy size={16} />}
-        {done ? 'Copied' : buttonLabel}
-      </button>
+      {button}
     </div>
   )
 }
@@ -121,46 +123,84 @@ export default function Donations() {
         </div>
       </section>
 
-      <section className="section-pad no-reveal" aria-labelledby="building-hope-title">
+      <section className="section-pad no-reveal dn-section" aria-labelledby="building-hope-title">
         <div className="container">
-          <div className="bank-card">
-            <div className="eyebrow"><span className="eyebrow-line" /> Building Hope</div>
-            <h2 id="building-hope-title">A Home for Pathumma</h2>
-            <p>Support this housing campaign with a contribution of your choice.</p>
-            <p>Receiver: <strong>Heera World Foundation</strong></p>
-            <a href={upiLink} style={{ ...btn, fontSize: '1.1rem', padding: '16px 32px' }}>
-              Donate Now
-            </a>
-
-            <div className="pay-box">
-              <CopyRow label="UPI ID" value={upiId} buttonLabel="Copy UPI ID" onCopied={onCopied} />
+          <div className="dn-intro">
+            <div>
+              <div className="eyebrow">Building Hope</div>
+              <h2 id="building-hope-title">A Home for <em>Pathumma</em></h2>
             </div>
-            <p className="pay-hint">
-              Copy the UPI ID, open Google Pay, PhonePe, Paytm or any UPI app, paste it, check the name
-              shows <strong>Heera World Foundation</strong>, enter any amount and pay.
-            </p>
-
-            <p style={{ marginTop: '24px' }}>Or scan this QR code with any UPI app. On your phone? Save it and use “Scan from gallery” in your UPI app.</p>
-            <img src={qrImage} alt="Heera World Foundation UPI QR code" width="200" height="200" style={{ display: 'block', width: '200px', maxWidth: '100%', height: 'auto', margin: '8px 0', background: '#fff', borderRadius: '8px' }} />
-            <button type="button" className="pay-btn pay-btn-lg" onClick={saveQr}>
-              <Download size={18} /> Save QR code
-            </button>
+            <div>
+              <p>
+                Support this housing campaign with a contribution of your choice. Donations go directly to the
+                Axis Bank account of <strong>Heera World Foundation</strong>, a registered non-profit company.
+              </p>
+              <ul className="dn-trust">
+                <li><ShieldCheck size={16} /> Registered Section 8 non-profit</li>
+                <li><Landmark size={16} /> Paid directly to our bank account</li>
+                <li><Receipt size={16} /> Receipt available on request</li>
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section className="section-pad no-reveal">
-        <div className="container">
-          <div className="bank-card">
-            <div className="eyebrow"><span className="eyebrow-line" /> Our Bank Details</div>
-            <dl className="bank-list">
-              {DONATIONS.bank.map((b) => (
-                <div key={b.label} className="bank-row">
-                  <dt>{b.label}</dt>
-                  <dd>{b.value}</dd>
+          <div className="dn-grid">
+            <article className="dn-card" aria-labelledby="upi-title">
+              <header className="dn-card-head">
+                <span className="dn-icon"><QrCode size={20} /></span>
+                <div>
+                  <h3 id="upi-title">Pay by UPI</h3>
+                  <p>Google Pay, PhonePe, Paytm, BHIM or any bank app</p>
                 </div>
-              ))}
-            </dl>
+              </header>
+
+              <div className="dn-qr">
+                <img src={qrImage} alt="Heera World Foundation UPI QR code" width="240" height="240" />
+                <span>Scan with any UPI app</span>
+              </div>
+
+              <CopyRow label="UPI ID" value={upiId} buttonLabel="Copy UPI ID" onCopied={onCopied} />
+
+              <ol className="dn-steps">
+                <li><span>Scan the QR code, or copy the UPI ID and paste it in your UPI app.</span></li>
+                <li><span>Check that the name shows <strong>Heera World Foundation</strong>.</span></li>
+                <li><span>Enter any amount and complete the payment.</span></li>
+              </ol>
+
+              <button type="button" className="dn-btn-outline" onClick={saveQr}>
+                <Download size={18} /> Save QR code
+              </button>
+              <p className="dn-note">On your phone? Save the QR and use “Scan from gallery” in your UPI app.</p>
+            </article>
+
+            <article className="dn-card dn-card-dark" aria-labelledby="bank-title">
+              <header className="dn-card-head">
+                <span className="dn-icon"><Landmark size={20} /></span>
+                <div>
+                  <h3 id="bank-title">Bank Transfer</h3>
+                  <p>NEFT, IMPS or RTGS from any bank</p>
+                </div>
+              </header>
+
+              <dl className="dn-bank">
+                {DONATIONS.bank.map((b) => (
+                  <div key={b.label} className="dn-bank-row">
+                    <dt>{b.label}</dt>
+                    <dd>
+                      <span>{b.value}</span>
+                      {b.copy && <CopyRow compact label={b.label} value={b.value} buttonLabel={`Copy ${b.label}`} onCopied={onCopied} />}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="dn-receipt">
+                <MessageCircle size={20} />
+                <p>
+                  After donating, <a href={receiptLink} target="_blank" rel="noopener noreferrer">send us your transaction ID (UTR) on WhatsApp</a> and
+                  we will share a receipt.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
