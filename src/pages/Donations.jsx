@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Building2, Copy, Check, Download, X } from 'lucide-react'
 import { DONATIONS } from '../data/site.js'
 
-const upiId = '8921811355@okbizaxis'
+const upiId = 'MAB.037349037000035@AXISBANK'
 const gpayNumber = '8921811355'
 const gpayDisplay = '+91 89218 11355'
 const qrImage = '/media/heera-upi-qr.png'
 const qrFileName = 'heera-world-foundation-upi-qr.png'
-const upiLink = 'upi://pay?pa=8921811355@okbizaxis&pn=HEERA%20WORLD%20FOUNDATION'
+const upiLink = 'upi://pay?pa=MAB.037349037000035@AXISBANK&pn=HEERA%20WORLD%20FOUNDATION'
   + '&mc=8398&mode=04&purpose=00&tn=Donation&cu=INR'
 const btn = { display: 'inline-block', background: '#166534', color: '#fff', padding: '14px 24px', borderRadius: '8px', fontWeight: 700, textDecoration: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', margin: '8px 8px 8px 0' }
 
