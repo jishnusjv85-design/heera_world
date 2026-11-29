@@ -303,3 +303,30 @@ export const MANAGING_DIRECTOR = {
   ],
 }
 
+
+// ---------------------------------------------------------------------------
+// Donations page: project tracker for the current housing campaign.
+// Update these values to change what the tracker shows.
+//   goal / raised / donors: numbers (₹ for money) or null to hide that figure
+//   updated: 'YYYY-MM-DD' or null; targetDate: free text or null
+//   phase status: 'done' | 'current' | 'upcoming'
+// ---------------------------------------------------------------------------
+export const CAMPAIGN = {
+  name: 'A Home for Pathumma',
+  summary: 'Support this housing campaign with a contribution of your choice.',
+  receiver: 'Heera World Foundation',
+  status: 'Fundraising',
+  goal: null,
+  raised: null,
+  donors: null,
+  updated: null,
+  targetDate: null,
+  phases: [
+    { name: 'Campaign launched', note: 'Campaign opened to donors', status: 'done' },
+    { name: 'Fundraising', note: 'Collecting donations by UPI, Google Pay and bank transfer', status: 'current' },
+    { name: 'Construction begins', note: 'Materials and work start once funds are in place', status: 'upcoming' },
+    { name: 'Construction', note: 'Foundation, walls, roof and finishing', status: 'upcoming' },
+    { name: 'Handover', note: 'Keys handed over to Pathumma', status: 'upcoming' },
+  ],
+  whatsapp: '917356852891',
+}
