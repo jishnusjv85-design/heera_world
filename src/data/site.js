@@ -5,6 +5,7 @@ export const NAV = [
   { label: 'About Us', to: '/about-us' },
   { label: 'Meet The Team', to: '/management' },
   { label: 'Moments & Milestones', to: '/gallery' },
+  { label: 'Happy House', to: '/heera-happy-house' },
   { label: 'Ammaveedu', to: '/ammaveedu' },
   { label: 'Contact Us', to: '/contact-us' },
   { label: 'Donations', to: '/donations' },
@@ -258,6 +259,42 @@ export const AMMAVEEDU = {
     'WhatsApp-Image-2026-09-11-at-11.58.33-AM-Copy.jpeg', 'Untitled-design-6-1.jpg',
     'Untitled-design-7.jpg', 'Untitled-design-8.jpg',
   ].map(m),
+}
+
+export const HAPPY_HOUSE = {
+  logo: m('hhh-mark.svg'),
+  tagline: 'A safe home for every family, and a caring home for every mother.',
+  intro: 'Heera Happy House is the housing project of Heera World Foundation. It brings together two promises: building safe, permanent homes for families who have none, and giving elderly mothers with no one to depend on a home full of love and care at Ammaveedu.',
+  projects: [
+    {
+      key: 'homes',
+      num: '01',
+      eyebrow: '30 Homes Campaign',
+      title: 'Building 30 homes',
+      text: 'We are building houses for 30 families who live without a safe, permanent home. Each home gives a family security, dignity and a place to build their future.',
+      points: [
+        'Safe, permanent houses for 30 families in need',
+        'Homes built for families who have no home of their own',
+        'Every contribution goes towards building these homes',
+      ],
+      stat: { value: '30', label: 'homes for families in need' },
+      cta: { label: 'Support the 30 Homes', to: '/donations' },
+    },
+    {
+      key: 'ammaveedu',
+      num: '02',
+      eyebrow: 'Motherhood Home',
+      title: 'Ammaveedu',
+      text: AMMAVEEDU.paragraphs[0],
+      points: [
+        'Free accommodation, food and clothing',
+        'Medical care, safety and daily support',
+        'A life of love, dignity and respect',
+      ],
+      image: AMMAVEEDU.heroImage,
+      cta: { label: 'Visit Ammaveedu', to: '/ammaveedu' },
+    },
+  ],
 }
 
 export const DONATIONS = {

@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowRight, Heart, Check, ChevronDown } from 'lucide-reac
 import { Link } from '../router.jsx'
 import { Marquee } from '../components/Layout.jsx'
 import Counter from '../components/Counter.jsx'
-import { HOME, DISTRICTS, HERO_IMAGE } from '../data/site.js'
+import { HOME, DISTRICTS, HERO_IMAGE, HAPPY_HOUSE } from '../data/site.js'
 
 function Hero() {
   return (
@@ -49,6 +49,21 @@ export default function Home() {
               <p>{c.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="hhh-band" aria-labelledby="hhh-band-title">
+        <div className="container hhh-band-inner">
+          <img src={HAPPY_HOUSE.logo} alt="" width="96" height="96" />
+          <div className="hhh-band-copy">
+            <div className="eyebrow eyebrow-light">Our housing project</div>
+            <h2 id="hhh-band-title">Heera Happy House</h2>
+            <p>{HAPPY_HOUSE.tagline}</p>
+            <div className="hhh-band-tags">
+              {HAPPY_HOUSE.projects.map((p) => <span key={p.key}>{p.key === 'homes' ? '30 Homes Campaign' : 'Ammaveedu'}</span>)}
+            </div>
+          </div>
+          <Link className="btn btn-cream" to="/heera-happy-house">Explore the project <ArrowRight size={16} /></Link>
         </div>
       </section>
 

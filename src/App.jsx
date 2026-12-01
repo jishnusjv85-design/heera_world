@@ -9,12 +9,14 @@ import Gallery from './pages/Gallery.jsx'
 import Ammaveedu from './pages/Ammaveedu.jsx'
 import Contact from './pages/Contact.jsx'
 import Donations from './pages/Donations.jsx'
+import HappyHouse from './pages/HappyHouse.jsx'
 
 const ROUTES = {
   '/': Home,
   '/about-us': About,
   '/management': Management,
   '/gallery': Gallery,
+  '/heera-happy-house': HappyHouse,
   '/ammaveedu': Ammaveedu,
   '/contact-us': Contact,
   '/donations': Donations,

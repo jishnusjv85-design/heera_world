@@ -523,3 +523,45 @@ input:focus,textarea:focus{outline:none;border-color:var(--green-600)}
 .dn-intro{padding-bottom:32px;margin-bottom:32px}
 @media(max-width:960px){.dn-intro{padding-bottom:28px;margin-bottom:28px}}
 .dn-lede{margin:16px 0 0;max-width:560px;font-size:16.5px;line-height:1.65}
+
+/* ---------- Heera Happy House ---------- */
+.hhh-hero-inner{display:flex;align-items:center;gap:36px}
+.hhh-hero-logo{width:120px;height:120px;flex:none;border-radius:50%;box-shadow:0 0 0 6px rgba(200,168,78,.25)}
+.hhh-projects{display:grid;gap:40px}
+.hhh-project{display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border:1px solid var(--line);overflow:hidden}
+.hhh-project:nth-child(even) .hhh-project-visual{order:2}
+.hhh-project-visual{min-height:420px;background:var(--green-800)}
+.hhh-project-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.hhh-stat{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px;color:#fff;text-align:center;background:radial-gradient(circle at 30% 20%,var(--green-600),var(--green-800) 70%)}
+.hhh-stat img{width:64px;height:64px;margin-bottom:10px}
+.hhh-stat strong{font-family:'Playfair Display',serif;font-size:clamp(88px,11vw,140px);line-height:1;color:var(--gold)}
+.hhh-stat span{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+.hhh-project-body{padding:48px 44px}
+.hhh-num{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hhh-project-body h3{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+.hhh-project-body .check-list{margin:20px 0 30px}
+.hhh-band{background:var(--green-800);color:#fff;padding:56px 0}
+.hhh-band-inner{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center}
+.hhh-band-inner>img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 5px rgba(200,168,78,.25)}
+.hhh-band .eyebrow{margin-bottom:10px}
+.hhh-band h2{color:#fff;font-size:clamp(28px,3.4vw,42px);margin-bottom:8px}
+.hhh-band p{color:rgba(255,255,255,.82);margin:0}
+.hhh-band-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hhh-band-tags span{border:1px solid rgba(213,197,158,.45);color:var(--gold-soft);font-size:12px;font-weight:600;padding:6px 12px}
+@media(max-width:900px){
+  .hhh-hero-inner{flex-direction:column;align-items:flex-start;gap:24px}
+  .hhh-hero-logo{width:88px;height:88px}
+  .hhh-project{grid-template-columns:1fr}
+  .hhh-project:nth-child(even) .hhh-project-visual{order:0}
+  .hhh-project-visual{min-height:280px}
+  .hhh-project-body{padding:32px 24px}
+  .hhh-band-inner{grid-template-columns:1fr;gap:20px}
+  .hhh-band-inner>img{width:72px;height:72px}
+}
+
+/* ---------- header: fit all menu items between tablet and wide desktop ---------- */
+@media(min-width:901px) and (max-width:1240px){
+  .nav-container{width:calc(100% - 48px);gap:16px}
+  .nav-links{gap:14px}
+  .nav-cta{padding:12px 16px}
+}
