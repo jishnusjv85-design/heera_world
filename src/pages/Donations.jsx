@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Building2, Copy, Check, Download, X, ShieldCheck, Landmark, QrCode, Receipt, MessageCircle } from 'lucide-react'
 import { DONATIONS } from '../data/site.js'
 
-const upiId = 'MAB.037349037000035@AXISBANK'
-const qrImage = '/media/heera-upi-qr.png'
+const upiId = 'pos.5395978@indus'
+const qrImage = '/media/heera-indusind-qr-code.png'
+// Full IndusInd card (bank name, payee, UPI ID) is what donors save to their phone.
+const qrCard = '/media/heera-indusind-upi-qr.png'
 const qrFileName = 'heera-world-foundation-upi-qr.png'
 const receiptLink = 'https://wa.me/919961902533?text=' + encodeURIComponent('Hi Heera World Foundation, I have made a donation. My transaction ID (UTR) is: ')
 
@@ -84,7 +86,7 @@ export default function Donations() {
 
   const downloadQr = () => {
     const a = document.createElement('a')
-    a.href = qrImage
+    a.href = qrCard
     a.download = qrFileName
     a.rel = 'noopener'
     document.body.appendChild(a)
@@ -98,7 +100,7 @@ export default function Donations() {
     if (isIOS) {
       // iPhone: share sheet offers "Save Image", which puts it in Photos.
       try {
-        const blob = await (await fetch(qrImage)).blob()
+        const blob = await (await fetch(qrCard)).blob()
         const file = new File([blob], qrFileName, { type: 'image/png' })
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: 'Heera World Foundation UPI QR' })
@@ -133,7 +135,7 @@ export default function Donations() {
             <div>
               <p>
                 Support this housing campaign with a contribution of your choice. Donations go directly to the
-                Axis Bank account of <strong>Heera World Foundation</strong>, a registered non-profit company.
+                IndusInd Bank account of <strong>Heera World Foundation</strong>, a registered non-profit company.
               </p>
               <ul className="dn-trust">
                 <li><ShieldCheck size={16} /> Registered Section 8 non-profit</li>
@@ -154,7 +156,7 @@ export default function Donations() {
               </header>
 
               <div className="dn-qr">
-                <img src={qrImage} alt="Heera World Foundation UPI QR code" width="240" height="240" />
+                <img src={qrImage} alt="Heera World Foundation UPI QR code (pos.5395978@indus)" width="240" height="240" />
                 <span>Scan with any UPI app</span>
               </div>
 
@@ -236,7 +238,7 @@ export default function Donations() {
           <div className="qr-viewer-box">
             <p><strong>Press and hold the QR image</strong>, then choose “Save image” / “Add to Photos” / “Download image”.</p>
             <p lang="ml" className="pay-hint">QR ചിത്രത്തിൽ അമർത്തിപ്പിടിച്ച് “Save image” തിരഞ്ഞെടുക്കുക.</p>
-            <img src={qrImage} alt="Heera World Foundation UPI QR code" />
+            <img src={qrCard} alt="Heera World Foundation IndusInd Bank UPI QR code" />
             <button type="button" className="pay-btn" onClick={() => setViewer(false)}><X size={16} /> Close</button>
           </div>
         </div>

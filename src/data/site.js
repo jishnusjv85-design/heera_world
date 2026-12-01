@@ -263,12 +263,11 @@ export const AMMAVEEDU = {
 export const DONATIONS = {
   bank: [
     { label: 'Account Name', value: 'Heera World Foundation' },
-    { label: 'Bank', value: 'Axis Bank' },
-    { label: 'Account Type', value: 'Savings Bank Account' },
-    { label: 'CIF ID', value: '952110949' },
-    { label: 'Account No.', value: '923010028271133', copy: true },
-    { label: 'IFSC Code', value: 'UTIB0003700', copy: true },
-    { label: 'Branch', value: 'Chevayur' },
+    { label: 'Bank', value: 'IndusInd Bank' },
+    { label: 'Cust ID', value: '85320517' },
+    { label: 'Account No.', value: '258810020230', copy: true },
+    { label: 'IFSC Code', value: 'INDB0002170', copy: true },
+    { label: 'Branch', value: 'Jos Junction' },
   ],
   companyIntro: 'HEERA WORLD FOUNDATION (CIN: U88100KL2023NPL081379) is a Private company incorporated on 11 May 2023. It is classified as Non-government company and is registered at Registrar of Companies, Ernakulam. Its authorized share capital is Rs. 1000000.00 and its paid up capital is Rs. 25000.00.',
   directors: 'Directors of HEERA WORLD FOUNDATION are MINIKUMARI BALAKRISHNAN NAIR SARASWATHYAMMA, SHARMIDAS THIRUMANGALATH, MOHAMED FASAL AMBALI, and PAVANAN SANKARANARAYANAN.',
