@@ -67,7 +67,40 @@ function CopyRow({ label, value, display, buttonLabel, onCopied, compact }) {
   )
 }
 
+
+// Meta Pixel: only record a PageView when the donations route is mounted.
+function trackDonationPageView() {
+  if (!window.fbq) {
+    const fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments)
+      else fbq.queue.push(arguments)
+    }
+    window.fbq = fbq
+    if (!window._fbq) window._fbq = fbq
+    fbq.push = fbq
+    fbq.loaded = true
+    fbq.version = '2.0'
+    fbq.queue = []
+    const script = document.createElement('script')
+    script.async = true
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js'
+    document.head.appendChild(script)
+  }
+  if (!window.__heeraDonationPixelInitialized) {
+    window.fbq('init', '1148123114295534')
+    window.__heeraDonationPixelInitialized = true
+  }
+  window.fbq('trackSingle', '1148123114295534', 'PageView')
+}
+
 export default function Donations() {
+  const pixelTracked = useRef(false)
+  useEffect(() => {
+    if (pixelTracked.current) return
+    pixelTracked.current = true
+    trackDonationPageView()
+  }, [])
+
   const [toast, setToast] = useState('')
   const [viewer, setViewer] = useState(false)
   const timer = useRef()
